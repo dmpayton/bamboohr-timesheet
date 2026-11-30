@@ -1,0 +1,40 @@
+# BambooHR timesheet config.
+# Copy to config.yaml and fill in. config.yaml is gitignored; keep it private (chmod 600).
+
+# The subdomain of your BambooHR site: <company_domain>.bamboohr.com
+company_domain: yourcompany
+
+# Your BambooHR employee ID (the number in your profile URL).
+employee_id: 0
+
+# API key: in BambooHR, click your avatar > API Keys > Add New Key.
+api_key: ""
+
+# Semi-monthly pay periods: 1-15 and 16-end of month.
+period_split_day: 15
+
+# Any known flex (off) Friday. Every 14th day from here is also off.
+flex_friday_anchor: 2026-12-04
+
+# Holidays are read from BambooHR's who's-out feed (dates and names, but no hours).
+# A holiday counts as that day's scheduled hours, removed from the END of the day.
+# List days here only to mark half days, or to add holidays the feed misses.
+# Format: "full|half|<hours> - Name"   (the name is optional)
+holidays:
+  # 2026-12-31: half - New Year's Eve
+
+# Holiday-feed entries that aren't days off.
+holiday_ignore: ["Pay Day"]
+
+# 9/80 schedule: work segments per day. Lunch is the gap between segments.
+schedule:
+  mon_thu:
+    - ["08:30", "12:00"]
+    - ["12:30", "18:00"]
+  friday:
+    - ["08:30", "12:00"]
+    - ["12:30", "17:00"]
+
+# Project (grant) to charge, by name as BambooHR shows it (case-insensitive).
+# List names with: python fill_timesheet.py --list-projects
+project: "Your Project Name"
